@@ -49,25 +49,73 @@ python3 $S/analyze_controls.py --root . --bt <hybrid workdir> --out metrics.json
 ```
 
 Generations, screen verdicts, compose reports and all output files are in the dataset tarball
-`experiments/hybrid_controls` at <https://huggingface.co/datasets/leanpolish-anon/lean-proof-compression>.
+`experiments/hybrid_controls` at <https://huggingface.co/datasets/paulibo/lean-proof-compression>.
 
 ## Results (`results/`)
 
 `metrics.json` (whole-file tokens under three counters, per-condition cost, C2 candidate statistics) and
-`tables.md` (all conditions and counters). Key numbers (% whole-file reduction, Lean-aware counter), as in Table 4:
+`tables.md` (all conditions and counters). Key numbers (% whole-file reduction, Lean-aware counter; single
+runs, with means over seeds for the rewriter and the alternation in `experiments/wholeproof` and below):
 
 | Method | AxiomProver (12) | PutnamBench (19) | miniF2F-99 |
 |---|---:|---:|---:|
 | LeanPolish, release run | 1.31 | 6.14 | 20.02 |
 | LeanPolish, clean rerun | 1.41 | 11.91 | 20.52 |
-| LLM whole-proof rewrite, frozen | 1.04 (k=4) | 2.76 | 12.52 |
+| LLM whole-proof rewrite, frozen (single decoding; paper Table 4: 3.56 / 11.73, mean of three) | 1.04 (k=4) | 2.76 | 12.52 |
 | Hybrid, frozen few-shot | 3.66 | 9.31 | 23.14 |
 | Hybrid, frozen few-shot, filter | 3.66 | 9.30 | 23.13 |
 | LeanPolish (release) -> frozen LLM rewrite | 2.34 (k=4) | 7.88 | 27.58 |
 | LeanPolish (clean) -> frozen LLM rewrite | --- | 12.85 | 27.11 |
 | Frozen LLM rewrite -> LeanPolish | 2.53 (k=4) | 10.36 | 27.99 |
-| LeanPolish <-> trained editor, alternated | 5.05 (two rounds) | 20.25 (three rounds) | --- |
+| LeanPolish <-> trained editor, alternated (single run; paper Table 4: 4.62 / 18.63, three-seed mean) | 5.05 (two rounds) | 20.25 (three rounds) | --- |
 
 miniF2F-99 = the 100-file subset minus one linter-baseline artifact (`scripts/minif2f_99.txt`, values in `results/minif2f_99.md`); `tables.md` also gives 100-file values. LLM rewrites use k=16 samples unless stated. Frozen few-shot hybrid with greedy decoding only on AxiomProver: 3.17
 (trained editor: 3.42). Qwen2.5-Coder-32B rewrites: 1–14% of strictly shorter rewrites compile (`tables.md`, C2 cost table).
 The frozen editor's AxiomProver edit mix (397 of 414 applied edits are deletions) is computed from the compose reports in the dataset tarball.
+
+## Matched alternating control, costs, and the release run
+
+`scripts/alternation_control.py` compares the alternation with a frozen and with a trained editor
+under the same schedule, sampling and verification, three sampling seeds each (offline, from the saved
+output files):
+
+```bash
+REPLICATION_DATA=/path/to/replication python3 scripts/alternation_control.py   # -> results/alternation_control.json
+```
+
+| Whole-corpus reduction (%) | PutnamBench-19 | AxiomProver-12 |
+|---|---:|---:|
+| Symbolic fixed point | 16.07 | 1.76 |
+| LeanPolish <-> frozen editor (mean of 3 seeds) | 18.71 | 5.24 |
+| LeanPolish <-> trained editor (mean of 3 seeds) | 18.63 | 4.62 |
+| Frozen alternation − fixed point | +2.63 [+0.76, +4.37] | +3.48 [+2.27, +4.75] |
+| Trained − frozen | −0.08 [−1.62, +1.53] | −0.62 [−2.00, +0.65] |
+
+The gain of the alternation comes from generate-and-verify, not from fine-tuning. The single trained
+run in the table above (20.25 / 5.05) started from a hybrid output produced on other hardware.
+
+* `results/costs.json`: per method and input set, logged LeanPolish rows, REPL checks, fresh file
+  compilations and GPU-seconds, taken from the run logs in the dataset tarball. Its
+  `alternation_by_round` block gives the reduction of both alternating editors after each round with
+  the cumulative cost, so the two can be compared at a stated budget (paper Table 20). It is
+  recomputed, with the bootstrap intervals of App. F.3, by `scripts/alternation_by_round.py` from the
+  saved files of every round and `results/alternation_gpu_jobs.jsonl` (start and end of each editor
+  generation job):
+
+  ```bash
+  REPLICATION_DATA=/path/to/replication python3 scripts/alternation_by_round.py   # -> results/alternation_by_round.json
+  ```
+
+  | Reduction % (REPL checks; GPU-s) | after round 1 | after round 2 | after round 3 |
+  |---|---|---|---|
+  | PutnamBench-19, frozen editor | 15.52 (1,048; 128) | 17.70 (2,019; 277) | 18.71 (3,000; 438) |
+  | PutnamBench-19, trained editor | 15.93 (839; 76) | 17.80 (1,418; 137) | 18.63 (1,980; 202) |
+  | AxiomProver-12, frozen editor | 4.85 (9,169; 677) | 5.24 (17,681; 1,359) | |
+  | AxiomProver-12, trained editor | 4.45 (7,842; 242) | 4.62 (14,601; 495) | |
+* `results/release_timing.json`: the release run against controlled re-runs of the same binary on
+  PutnamBench-19 (idle machine 11.2%, every core busy 10.4%). Five files carry 99% of the gap between
+  the release run (6.1%) and the clean rerun (11.9%); the two slowest files of the set have no release
+  output.
+
+The output files of every round, the logs and the editor generations are in the
+`experiments/replication` tarball of the dataset.

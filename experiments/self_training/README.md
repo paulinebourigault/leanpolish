@@ -48,7 +48,7 @@ bash scripts/run_self_training.sh
 Requires one GPU (vLLM, PEFT) and a multi-core CPU for verification. `data/` holds the selected
 files (`selected_files.json`) and the two stem lists that make up the 1,000 files. Sites, generations,
 screen/verify verdicts and round-2 training sets are in the HF dataset under
-`experiments/self_improve` (https://huggingface.co/datasets/leanpolish-anon/lean-proof-compression).
+`experiments/self_improve` (https://huggingface.co/datasets/paulibo/lean-proof-compression).
 
 ## Results (`results/`)
 

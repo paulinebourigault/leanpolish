@@ -32,7 +32,7 @@ LEANPOLISH_COUNTER=lean python3 compute_fewshot_metrics.py --cands out/cands_few
 `LEANPOLISH_COUNTER=lean` uses the `countLeanTokens` port (paper tables);
 the default `appL` uses `retokenize_appendixL.count_appL`. Candidates and
 verdicts are in the HF dataset `experiments/fewshot` tarball
-(<https://huggingface.co/datasets/leanpolish-anon/lean-proof-compression>).
+(<https://huggingface.co/datasets/paulibo/lean-proof-compression>).
 
 ## Results (`results/`)
 

@@ -1,7 +1,7 @@
 # Complete-menu search and fixed-point iteration
 
 Two extensions of the LeanPolish optimizer (paper Sec. 3, Sec. 5, Table 4,
-Table 11):
+Table 22):
 
 * **Complete-menu search** (`--complete-menu`): every automation-menu candidate is evaluated at
   every site. The shortest valid, filter-passing candidate is accepted, and every other candidate
@@ -10,9 +10,8 @@ Table 11):
 * **Fixed-point iteration**: LeanPolish is re-run on its own verified output until no file changes.
   Every round is re-checked in a fresh Lean process.
 
-The patched optimizer is `leanpolish/LeanPolish.lean` and `leanpolish/leanpolish.py` at the
-repository root. `patches/` contains the diff of the complete-menu mode against the first-success
-optimizer, for reference only.
+Both are part of the optimizer in `leanpolish/` (`LeanPolish.lean`, `leanpolish.py`): complete-menu
+mode is the `--complete-menu` flag.
 
 ## Files
 
@@ -43,7 +42,7 @@ python3 ../experiments/complete_menu/fp_compile.py putnam_verified 5 8
 
 Metrics are computed from the saved runs. Download the `experiments/complete_menu_runs` and
 `experiments/complete_menu_fixedpoint` archives from the dataset
-(<https://huggingface.co/datasets/leanpolish-anon/lean-proof-compression>) and unpack them into
+(<https://huggingface.co/datasets/paulibo/lean-proof-compression>) and unpack them into
 `DATA_DIR` (default `./data`):
 
 ```bash
@@ -80,7 +79,7 @@ Fixed point: whole-file token reduction (%), Lean-aware counter; source is `resu
 | Corpus | Single clean pass | Fixed point | Rounds to fixed point |
 |---|---:|---:|---:|
 | AxiomProver (12) | 1.41 | 1.76 | 4 |
-| PutnamBench-verified (19) | 11.91 | 16.07 | 5 |
+| PutnamBench-verified (19) | 11.91 | 16.07 | 5 (plus one confirming round; Table 18 counts 6) |
 | miniF2F-99 | 20.52 | 29.76 | 8 |
 | miniF2F (all 351) | | 27.5 | 8 |
 
@@ -97,6 +96,6 @@ Complete-menu pools (Sec. 3; source is `results/final_tables.md`, T3 and T4):
 | Sites with at least two valid candidates | 55 to 74% | 54.8 to 73.5% |
 | Menu-search time, complete vs first-success | 1.1 to 1.3x | 1.10 to 1.29x |
 
-Table 11 (PutnamBench `putnam_1975_a1`): 15 menu candidates. `omega` is chosen
+Table 22 (PutnamBench `putnam_1975_a1`): 15 menu candidates. `omega` is chosen
 (5 characters). `linarith` (the first-success winner), `gcongr`, and `tauto` are valid but not
 chosen. The remaining 11 are kernel failures.

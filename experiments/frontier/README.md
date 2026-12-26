@@ -54,7 +54,7 @@ seed 42; see `adapters/` on the dataset). Generation needs one GPU; screening an
 - `results/tables.md`: the same as markdown, pipeline counts, and example kept edits (Seed-Prover only).
 - Bulk artifacts (sites, generations, screen and verification verdicts, combine reports, Seed-Prover
   final files): `experiments/frontier_hybrid` in the dataset
-  <https://huggingface.co/datasets/leanpolish-anon/lean-proof-compression>.
+  <https://huggingface.co/datasets/paulibo/lean-proof-compression>.
 
 ## Key numbers (counter A, DeepSeek editor, raw greedy+4 lane)
 

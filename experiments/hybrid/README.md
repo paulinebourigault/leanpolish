@@ -5,7 +5,7 @@ every remaining tactic site of the shortened file. Proposals are pre-screened in
 the best passing edit per site is applied jointly, and every output file is compiled with a
 fresh `lake env lean` (recursive halving keeps the largest compiling subset). Paper: §5,
 Table 4 ("Hybrid" and "Local editor alone" rows), seed-robustness statement in §4.
-The paper refers to `scripts/pipeline.sh` as `beyond_teacher/scripts/pipeline.sh`.
+
 
 ## Scripts (`scripts/`)
 
@@ -33,7 +33,7 @@ Environment: `LEAN_PROJECT` (Lake project with Mathlib built; default `<release>
 `LEANPOLISH_ROOT` (release root; inferred from the script location). Script-specific inputs:
 `RUN_ROOT` / `EVAL_ROOT` (`make_bases.py`: unpacked dataset and held-out eval sources),
 `METRICS_DIR` (`unified_hybrid.py`; default `experiments/metrics`), `SFT_RESULTS`
-(`seeds_eval.py`: archived held-out verdicts; default `results_data/exp1_sft_dpo`),
+(`seeds_eval.py`: archived held-out verdicts; default `saved_records/sft_dpo`),
 `SEEDS_DIR` (`make_seeds_md.py`; default `results/seeds`), `FILES_ROOT` and `JOBS` (`recheck.py`).
 
 ```bash
@@ -51,7 +51,7 @@ Use `--variant orig` for the neural-alone lanes, `gen_sites.py --k 16` for best-
 
 Large inputs and outputs (sites, generations, screen and verify verdicts, compose reports, all
 output files, `examples_all.json`) are in the dataset tarball `experiments/beyond_teacher` at
-<https://huggingface.co/datasets/leanpolish-anon/lean-proof-compression>; the LoRA adapters are under `adapters/`.
+<https://huggingface.co/datasets/paulibo/lean-proof-compression>; the LoRA adapters are under `adapters/`.
 
 ## Results (`results/`)
 

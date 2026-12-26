@@ -1,0 +1,179 @@
+{
+ "PutnamBench-19": {
+  "frozen editor": {
+   "after round 1": {
+    "reduction_pct": 15.52,
+    "reduction_pct_per_seed": [
+     15.29,
+     15.64,
+     15.64
+    ],
+    "repl_checks": 1048.3,
+    "gpu_s": 127.7,
+    "file_compiles": 54.3,
+    "lp_log_rows": 147.0
+   },
+   "after round 2": {
+    "reduction_pct": 17.7,
+    "reduction_pct_per_seed": [
+     17.42,
+     17.83,
+     17.86
+    ],
+    "repl_checks": 2019.3,
+    "gpu_s": 276.7,
+    "file_compiles": 115.3,
+    "lp_log_rows": 239.3
+   },
+   "after round 3": {
+    "reduction_pct": 18.71,
+    "reduction_pct_per_seed": [
+     18.4,
+     18.85,
+     18.87
+    ],
+    "repl_checks": 3000.3,
+    "gpu_s": 438.0,
+    "file_compiles": 160.0,
+    "lp_log_rows": 315.7
+   }
+  },
+  "trained editor": {
+   "after round 1": {
+    "reduction_pct": 15.93,
+    "reduction_pct_per_seed": [
+     15.6,
+     16.14,
+     16.05
+    ],
+    "repl_checks": 838.7,
+    "gpu_s": 76.0,
+    "file_compiles": 62.0,
+    "lp_log_rows": 156.3
+   },
+   "after round 2": {
+    "reduction_pct": 17.8,
+    "reduction_pct_per_seed": [
+     17.57,
+     17.72,
+     18.13
+    ],
+    "repl_checks": 1418.3,
+    "gpu_s": 137.0,
+    "file_compiles": 111.3,
+    "lp_log_rows": 271.7
+   },
+   "after round 3": {
+    "reduction_pct": 18.63,
+    "reduction_pct_per_seed": [
+     18.36,
+     18.53,
+     19.0
+    ],
+    "repl_checks": 1979.7,
+    "gpu_s": 201.7,
+    "file_compiles": 155.7,
+    "lp_log_rows": 364.7
+   }
+  }
+ },
+ "AxiomProver-12": {
+  "frozen editor": {
+   "after round 1": {
+    "reduction_pct": 4.85,
+    "reduction_pct_per_seed": [
+     4.77,
+     4.86,
+     4.91
+    ],
+    "repl_checks": 9169.3,
+    "gpu_s": 676.7,
+    "file_compiles": 62.7,
+    "lp_log_rows": 124.3
+   },
+   "after round 2": {
+    "reduction_pct": 5.24,
+    "reduction_pct_per_seed": [
+     5.07,
+     5.44,
+     5.21
+    ],
+    "repl_checks": 17680.7,
+    "gpu_s": 1359.0,
+    "file_compiles": 96.3,
+    "lp_log_rows": 187.7
+   }
+  },
+  "trained editor": {
+   "after round 1": {
+    "reduction_pct": 4.45,
+    "reduction_pct_per_seed": [
+     4.54,
+     4.51,
+     4.28
+    ],
+    "repl_checks": 7842.0,
+    "gpu_s": 242.3,
+    "file_compiles": 62.0,
+    "lp_log_rows": 106.3
+   },
+   "after round 2": {
+    "reduction_pct": 4.62,
+    "reduction_pct_per_seed": [
+     4.8,
+     4.67,
+     4.39
+    ],
+    "repl_checks": 14601.0,
+    "gpu_s": 495.3,
+    "file_compiles": 98.7,
+    "lp_log_rows": 128.3
+   }
+  }
+ },
+ "trained_minus_frozen": {
+  "PutnamBench-19, about 2,000 REPL checks: trained round 3 minus frozen round 2": {
+   "difference_pp": 0.93,
+   "ci95": [
+    -0.83,
+    2.52
+   ]
+  },
+  "PutnamBench-19, about 130 GPU-s: trained round 2 minus frozen round 1": {
+   "difference_pp": 2.28,
+   "ci95": [
+    0.23,
+    4.29
+   ]
+  },
+  "PutnamBench-19, round 1: trained minus frozen": {
+   "difference_pp": 0.41,
+   "ci95": [
+    -1.22,
+    1.77
+   ]
+  },
+  "PutnamBench-19, round 2: trained minus frozen": {
+   "difference_pp": 0.1,
+   "ci95": [
+    -1.52,
+    1.63
+   ]
+  },
+  "AxiomProver-12: trained round 2 minus frozen round 1": {
+   "difference_pp": -0.23,
+   "ci95": [
+    -1.55,
+    1.01
+   ]
+  },
+  "AxiomProver-12, round 1: trained minus frozen": {
+   "difference_pp": -0.4,
+   "ci95": [
+    -1.72,
+    0.83
+   ]
+  }
+ },
+ "note": "Mean of three sampling seeds. A round is one editor pass followed by one LeanPolish pass; costs are cumulative and exclude the release LeanPolish run that produced the inputs. Differences: 95% paired file bootstrap, 100,000 resamples."
+}

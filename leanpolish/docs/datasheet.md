@@ -13,10 +13,7 @@ elegant tactics, and (c) be trained with DPO/RL using the contrastive
 `(accepted, rejected)` siblings emitted by `LeanPolish`.
 
 **Q1.2 Who created it?**
-Anonymous authors.
-
-**Q1.3 Who funded the creation?**
-Withheld for anonymity.
+Pauline Bourigault (Imperial College London).
 
 ## 2. Composition
 
@@ -128,7 +125,7 @@ for the released rows. The G3 wild-corpus audit statistics in
 1500/250) to estimate veto rate; they do not change the released row counts.
 
 **Q3.4 Who was involved in collection?**
-Anonymous authors. The optimizer was run on a Linux CPU server; no GPU is required for the optimizer.
+Pauline Bourigault. The optimizer was run on a Linux CPU server; no GPU is required for the optimizer.
 
 **Q3.5 Over what timeframe?** 2026-02 — 2026-05.
 
@@ -190,7 +187,7 @@ source-corpus license notes.
 ## 7. Maintenance
 
 **Q7.1 Who hosts the dataset?** Hugging Face Hub
-(`leanpolish-anon/lean-proof-compression`).
+(`paulibo/lean-proof-compression`).
 
 **Q7.2 How can the dataset be contacted?** Via the discussion tab of the Hugging Face dataset page.
 

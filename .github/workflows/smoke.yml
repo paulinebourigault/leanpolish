@@ -1,5 +1,7 @@
 name: smoke
 
+# On every push and pull request: build LeanPolish and run 11 of the 12 committed fixtures. The largest
+# (AxiomProver B1, 66 KB) does not finish within 45 minutes on a hosted runner, so it is a local test only.
 on:
   push:
     branches: [main]
@@ -7,15 +9,20 @@ on:
     branches: [main]
   workflow_dispatch: {}
 
+# A newer push supersedes a running smoke test on the same branch.
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+
 defaults:
   run:
     working-directory: leanpolish
 
 jobs:
   regression-smoke:
-    name: regression smoke (12 committed fixtures)
+    name: regression smoke (11 committed fixtures)
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -31,18 +38,19 @@ jobs:
         working-directory: leanpolish
         run: cat lean-toolchain && lean --version
 
-      - name: Cache Lake build
-        uses: actions/cache@v4
+      - name: Restore Lake build cache
+        id: lake-cache
+        uses: actions/cache/restore@v4
         with:
           path: |
             leanpolish/.lake/build
             leanpolish/.lake/packages
-          key: lake-${{ runner.os }}-${{ hashFiles('leanpolish/lake-manifest.json', 'leanpolish/lean-toolchain') }}
+          key: lake-${{ runner.os }}-${{ hashFiles('leanpolish/lake-manifest.json', 'leanpolish/lean-toolchain', 'leanpolish/LeanPolish.lean') }}
           restore-keys: |
             lake-${{ runner.os }}-
 
       - name: Prepare smoke log
-        run: : > smoke.log
+        run: touch smoke.log
 
       - name: Fetch Mathlib cache
         run: lake exe cache get 2>&1 | tee -a smoke.log
@@ -50,14 +58,22 @@ jobs:
       - name: Build LeanPolish
         run: lake build LeanPolish 2>&1 | tee -a smoke.log
 
-      - name: Run smoke regression (12 committed fixtures)
-        env:
-          REGRESSION_TIMEOUT_S: "900"
-          REGRESSION_TOLERANCE_PCT: "5"
+      # Saved right after the build, so the next run reuses it even if the smoke test fails.
+      - name: Save Lake build cache
+        if: steps.lake-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            leanpolish/.lake/build
+            leanpolish/.lake/packages
+          key: lake-${{ runner.os }}-${{ hashFiles('leanpolish/lake-manifest.json', 'leanpolish/lean-toolchain', 'leanpolish/LeanPolish.lean') }}
+
+      - name: Run smoke regression (11 fixtures)
         run: |
+          python3 -c "import json; b = json.load(open('regression_baseline_ci.json')); json.dump([e for e in b if 'AxiomProver/B1/' not in e['file']], open('regression_baseline_quick.json', 'w'), indent=1)"
           python3 run_regression_smoke.py --workers 4 --timeout 900 \
-            --tolerance-pct 5 --baseline regression_baseline_ci.json | tee -a smoke.log
-          tail -3 smoke.log | grep -q "12 pass, 0 fail, 0 error"
+            --tolerance-pct 5 --baseline regression_baseline_quick.json | tee -a smoke.log
+          grep -q "=== summary: 11 pass, 0 fail, 0 error" smoke.log
 
       - name: Upload smoke log
         if: always()
